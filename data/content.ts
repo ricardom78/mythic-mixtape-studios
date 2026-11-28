@@ -234,6 +234,22 @@ export const playlists: PlaylistItem[] = [
     href: "https://www.youtube.com/playlist?list=PLclCWm5Q1dEQ",
     accent: "cyan",
   },
+  {
+    id: "pl-phonetics",
+    title: "PHONETICS SERIES™ — Mythic Mixtape",
+    meta: "Playlist",
+    thumb: "/playlists/pl-phonetics.jpg",
+    href: "https://www.youtube.com/playlist?list=PLKmYUwCktbSg",
+    accent: "purple",
+  },
+  {
+    id: "pl-one-billion-pink",
+    title: "One Billion Years Pink™",
+    meta: "Playlist",
+    thumb: "/playlists/pl-one-billion-pink.jpg",
+    href: "https://www.youtube.com/playlist?list=PLHVbkb9wD8ZM",
+    accent: "magenta",
+  },
 ];
 
 export type GameItem = {
