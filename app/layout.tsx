@@ -14,10 +14,44 @@ const rajdhani = Rajdhani({
   weight: ["400", "500", "600", "700"],
 });
 
+const siteUrl = "https://www.mythicmixtapestudios.com";
+const siteTitle = "Mythic Mixtape Studios™ — Creative Media & Entertainment";
+const siteDescription =
+  "Mythic Mixtape Studios™ is an independent creative media and digital entertainment studio dedicated to original music, cinematic storytelling, animation, games and digital publishing. Enter the world of imagination.";
+
 export const metadata: Metadata = {
-  title: "MythicMixtapeStudios — Portfolio",
-  description:
-    "Mythic Mixtape Studios™ is an independent creative media and digital entertainment studio. Enter the world of imagination.",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  alternates: {
+    canonical: siteUrl,
+  },
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    url: siteUrl,
+    siteName: "Mythic Mixtape Studios™",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/channel-logo.png",
+        width: 512,
+        height: 512,
+        alt: "Mythic Mixtape Studios™ logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/channel-logo.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {

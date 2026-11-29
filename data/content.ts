@@ -9,12 +9,12 @@ export const studio = {
   handle: "@MythicMixtapeStudios",
   shortName: "MMS",
   tagline: "Enter the world of imagination.",
-  philosophy:
-    "Build the foundation now. Populate and expand it gradually as the studio's creative assets are organized and approved.",
-  blurb:
-    "Mythic Mixtape Studios™ is an independent creative media and digital entertainment studio developing original music, cinematic productions, fictional universes, interactive games, digital publications and multimedia experiences.",
-  blurbSecondary:
-    "Blending imagination, storytelling, emerging technology and distinctive visual artistry, the studio creates interconnected worlds that transcend traditional entertainment formats.",
+  about: [
+    "Mythic Mixtape Studios™ is an independent creative media and digital entertainment studio dedicated to original music, cinematic storytelling, animation, character development, fictional universes, interactive games and digital publishing.",
+    "Combining human creative direction with emerging technologies and AI-assisted production, the studio develops distinctive multimedia experiences that bridge music, film, visual art, literature and interactive entertainment.",
+    "Our expanding creative portfolio includes original music videos, animated shorts, fictional artists, digital characters, experimental cinema, comedy, illustrated storytelling and immersive fictional worlds. The studio is also developing audiobooks, graphic novels, character encyclopedias, interactive games and bilingual educational content.",
+    "Mythic Mixtape Studios™ embraces creative experimentation, artistic innovation and storytelling across genres, cultures and languages.",
+  ],
   email: "mythicmixtapestudios@gmail.com",
   logoSrc: "/channel-logo.png",
   youtubeUrl: "https://www.youtube.com/@MythicMixtapeStudios",

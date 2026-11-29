@@ -14,19 +14,20 @@ export function About() {
         About
       </h2>
 
-      <p className="mt-5 max-w-2xl font-[family-name:var(--font-display)] text-xs font-semibold uppercase tracking-[0.14em] text-[var(--cyan)] sm:text-sm">
-        Development philosophy
-      </p>
-      <p className="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-[var(--text-muted)] sm:text-lg">
-        {studio.philosophy}
-      </p>
-
-      <p className="mt-7 max-w-2xl text-base leading-relaxed text-[var(--text)] sm:mt-8 sm:text-lg">
-        {studio.blurb}
-      </p>
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-        {studio.blurbSecondary}
-      </p>
+      <div className="mt-7 flex max-w-2xl flex-col gap-4 sm:mt-8 sm:gap-5">
+        {studio.about.map((paragraph, index) => (
+          <p
+            key={index}
+            className={
+              index === 0
+                ? "text-base leading-relaxed text-[var(--text)] sm:text-lg"
+                : "text-base leading-relaxed text-[var(--text-muted)] sm:text-lg"
+            }
+          >
+            {paragraph}
+          </p>
+        ))}
+      </div>
 
       <p className="mt-7 font-[family-name:var(--font-display)] text-lg font-bold tracking-wide text-[var(--chrome)] sm:mt-8 sm:text-2xl">
         {studio.tagline}
