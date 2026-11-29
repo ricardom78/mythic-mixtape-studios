@@ -10,9 +10,10 @@
   --purple: #6b2dff;
   --purple-deep: #2a0a5e;
   --chrome: #e8eef8;
-  --chrome-mid: #9aa4b8;
+  --chrome-mid: #b4bccb;
   --text: #e6e9f2;
-  --text-muted: #8b93a8;
+  /* Slightly brighter for mobile readability on dark neon backgrounds */
+  --text-muted: #b0b8cc;
   --font-display: var(--font-orbitron), "Orbitron", sans-serif;
   --font-body: var(--font-rajdhani), "Rajdhani", sans-serif;
 }
