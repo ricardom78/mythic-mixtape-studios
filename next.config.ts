@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
         destination: "/api/channel-logo",
       },
       {
+        source: "/email-signature-logo.jpg",
+        destination: "/api/email-signature-logo",
+      },
+      {
         source: "/games/:slug.jpg",
         destination: "/api/game-art/:slug",
       },
