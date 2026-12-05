@@ -10,14 +10,17 @@ export const studio = {
   shortName: "MMS",
   tagline: "Enter the world of imagination.",
   aboutTitle: "About Mythic Mixtape Studios™",
-  aboutTagline: "Same Planet. Different Frequency.",
+  aboutTagline: "11.44 MHz — Same Planet. Different Frequency.",
   about: [
-    "Mythic Mixtape Studios™ is an independent, multigenre creative entertainment studio exploring the intersection of music, cinematic storytelling, animation, puppetry, science fiction, fantasy, surreal comedy, and speculative philosophy.",
-    "Our expanding fictional universe brings together original characters, musical performances, alternate timelines, imaginative narratives, and absurdist humor. From mysterious cosmic transmissions to dancing robots, prehistoric futures, and unconventional personalities, our productions celebrate creative freedom across genres, eras, and realities.",
+    "Mythic Mixtape Studios™ is an independent, multigenre creative entertainment studio exploring music, cinematic storytelling, animation, puppetry, science fiction, fantasy, surreal comedy, and speculative philosophy.",
+    "Our expanding creative multiverse brings together original characters, musical performances, alternate timelines, imaginative narratives, and absurdist humor.",
+    "From mysterious cosmic transmissions and dancing robots to experimental cinema, digital publishing, games, and interactive entertainment, our productions celebrate creative freedom across genres, eras, and realities.",
   ],
   email: "studio@mythicmixtapestudios.com",
   logoSrc: "/channel-logo.png",
   youtubeUrl: "https://www.youtube.com/@MythicMixtapeStudios",
+  /** Official LinkedIn — only set when a verified company URL exists */
+  linkedInUrl: undefined as string | undefined,
   /**
    * Shopify storefront URL when ready (e.g. https://mythic-mixtape.myshopify.com).
    * Leave undefined until the Online Store is live — Shop section shows Coming soon.
@@ -252,21 +255,29 @@ export const playlists: PlaylistItem[] = [
   },
 ];
 
+export type GameStatus = "playable" | "in-development" | "coming-soon";
+
 export type GameItem = {
   id: string;
   title: string;
   blurb: string;
+  /** Badge label source — prefer `status`; `meta` kept for backwards compat */
   meta: string;
-  /** Local art path or omit for coming-soon placeholder */
+  /** Editable site status (not burned into art) */
+  status: GameStatus;
+  /** Local art path or omit for placeholder */
   thumb?: string;
   accent: "magenta" | "cyan" | "purple" | "amber";
+  /** Playable titles only — makes the card a link */
   href?: string;
-  featured?: boolean;
-  comingSoon?: boolean;
   /** Keep face/top of poster visible when cropping */
   thumbPosition?: "center" | "top";
-  /** Override frame shape (Jack Statik poster is square) */
-  frame?: "portrait" | "square" | "wide";
+};
+
+export const gameStatusLabel: Record<GameStatus, string> = {
+  playable: "Playable",
+  "in-development": "In Development",
+  "coming-soon": "Coming Soon",
 };
 
 export const games: GameItem[] = [
@@ -275,7 +286,8 @@ export const games: GameItem[] = [
     title: "Candyland and Aliens",
     blurb:
       "Legendary consumable chaos — sweet worlds, stranger together. Sugar rush: always.",
-    meta: "Game",
+    meta: "In Development",
+    status: "in-development",
     thumb: "/games/candyland-aliens.jpg",
     accent: "magenta",
   },
@@ -284,11 +296,10 @@ export const games: GameItem[] = [
     title: "Jack Statik™ — Initiation Game",
     blurb:
       "Dead Channels™ with your host Jack Statik™ — mysteries, lost transmissions, puzzles, and the Initiation Game™.",
-    meta: "Game",
+    meta: "In Development",
+    status: "in-development",
     thumb: "/games/jack-static.jpg",
     accent: "purple",
-    featured: true,
-    frame: "square",
     thumbPosition: "top",
   },
   {
@@ -296,7 +307,8 @@ export const games: GameItem[] = [
     title: "Picture This! — An AI Story Roulette Game",
     blurb:
       "Image + your words = total mayhem. Visual Mad Libs™ from the PattyVERSE™.",
-    meta: "Game",
+    meta: "In Development",
+    status: "in-development",
     thumb: "/games/picture-this.jpg",
     accent: "cyan",
   },
@@ -305,19 +317,19 @@ export const games: GameItem[] = [
     title: "¡QUE NO!™ — The Spanglish Game",
     blurb:
       "Palabras, frases, cultura, modismos — y actitud. With Dr. Que No™.",
-    meta: "Game",
+    meta: "In Development",
+    status: "in-development",
     thumb: "/games/que-no.jpg",
     accent: "amber",
-    featured: true,
   },
   {
     id: "game-pattyverse",
     title: "PattyVERSE™",
     blurb:
       "A larger interactive universe in the works. Foundation first — populate as assets are approved.",
-    meta: "Coming soon",
+    meta: "Coming Soon",
+    status: "coming-soon",
     accent: "purple",
-    comingSoon: true,
   },
 ];
 

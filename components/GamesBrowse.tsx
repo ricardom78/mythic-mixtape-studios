@@ -1,5 +1,10 @@
 import Image from "next/image";
-import { games, type GameItem } from "@/data/content";
+import {
+  gameStatusLabel,
+  games,
+  type GameItem,
+  type GameStatus,
+} from "@/data/content";
 
 const accentWash: Record<GameItem["accent"], string> = {
   magenta: "from-[#3a0628] via-[#1a0414] to-[#050308]",
@@ -8,21 +13,25 @@ const accentWash: Record<GameItem["accent"], string> = {
   amber: "from-[#2a1808] via-[#120c08] to-[#050308]",
 };
 
-function frameClass(item: GameItem) {
-  if (item.frame === "square") return "aspect-square";
-  if (item.frame === "wide") return "aspect-[16/9] sm:aspect-[21/9]";
-  if (item.featured) return "aspect-square sm:aspect-[16/10]";
-  return "aspect-[4/5]";
-}
+const statusColor: Record<GameStatus, string> = {
+  playable: "var(--cyan)",
+  "in-development": "#f5c16c",
+  "coming-soon": "var(--chrome-mid)",
+};
+
+/** Uniform portrait frame for every game card (4:5). */
+const THUMB_FRAME = "aspect-[4/5]";
 
 function GameCard({ item }: { item: GameItem }) {
   const position =
     item.thumbPosition === "top" ? "object-top" : "object-center";
+  const status = item.status;
+  const isPlayable = status === "playable" && Boolean(item.href);
+  const badge = gameStatusLabel[status];
+
   const body = (
     <>
-      <div
-        className={`relative overflow-hidden rounded-xl ${frameClass(item)}`}
-      >
+      <div className={`relative overflow-hidden rounded-xl ${THUMB_FRAME}`}>
         <div
           className={`absolute inset-0 bg-gradient-to-br ${accentWash[item.accent]}`}
           aria-hidden
@@ -32,36 +41,28 @@ function GameCard({ item }: { item: GameItem }) {
             src={item.thumb}
             alt=""
             fill
-            sizes={
-              item.featured
-                ? "100vw"
-                : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            }
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className={`object-cover ${position} transition duration-500 group-hover:scale-[1.03]`}
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center">
+          <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
             <span className="font-[family-name:var(--font-display)] text-xs uppercase tracking-[0.22em] text-[var(--chrome-mid)]">
-              Coming soon
+              {badge}
             </span>
           </div>
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
         <span
           className="absolute bottom-2 left-2 rounded bg-black/75 px-2 py-1 font-[family-name:var(--font-display)] text-[0.6rem] font-semibold uppercase tracking-[0.16em]"
-          style={{
-            color:
-              item.accent === "cyan"
-                ? "var(--cyan)"
-                : item.accent === "magenta"
-                  ? "var(--magenta)"
-                  : item.accent === "amber"
-                    ? "#f5c16c"
-                    : "#b79cff",
-          }}
+          style={{ color: statusColor[status] }}
         >
-          {item.meta}
+          {badge}
         </span>
+        {isPlayable ? (
+          <span className="absolute right-2 top-2 rounded bg-[rgba(0,240,255,0.18)] px-2 py-1 font-[family-name:var(--font-display)] text-[0.55rem] font-semibold uppercase tracking-[0.14em] text-[var(--cyan)] ring-1 ring-[rgba(0,240,255,0.45)]">
+            Play
+          </span>
+        ) : null}
       </div>
       <div className="px-0.5 pt-3">
         <h3 className="font-[family-name:var(--font-display)] text-[0.95rem] font-semibold leading-snug tracking-wide text-[var(--text)] sm:text-base">
@@ -74,9 +75,9 @@ function GameCard({ item }: { item: GameItem }) {
     </>
   );
 
-  const className = `group flex flex-col ${item.featured ? "sm:col-span-2 lg:col-span-3" : ""}`;
+  const className = "group flex flex-col";
 
-  if (item.href) {
+  if (isPlayable && item.href) {
     return (
       <article className={className}>
         <a

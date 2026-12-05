@@ -14,11 +14,7 @@ export function About() {
         {studio.aboutTitle}
       </h2>
 
-      <p className="mt-5 max-w-2xl font-[family-name:var(--font-display)] text-base font-bold tracking-wide text-[var(--cyan)] sm:mt-6 sm:text-xl">
-        {studio.aboutTagline}
-      </p>
-
-      <div className="mt-6 flex max-w-2xl flex-col gap-4 sm:mt-7 sm:gap-5">
+      <div className="mt-7 flex max-w-2xl flex-col gap-4 sm:mt-8 sm:gap-5">
         {studio.about.map((paragraph, index) => (
           <p
             key={index}
@@ -32,6 +28,10 @@ export function About() {
           </p>
         ))}
       </div>
+
+      <p className="mt-7 font-[family-name:var(--font-display)] text-base font-bold tracking-wide text-[var(--cyan)] sm:mt-8 sm:text-xl">
+        {studio.aboutTagline}
+      </p>
 
       <p className="mt-6 break-words text-base text-[var(--text-muted)]">
         Business inquiries:{" "}
