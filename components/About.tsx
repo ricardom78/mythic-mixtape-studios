@@ -11,10 +11,14 @@ export function About() {
           className="mr-2 inline-block h-2 w-2 rounded-full align-middle bg-[var(--magenta)] shadow-[0_0_12px_rgba(255,43,214,0.5)]"
           aria-hidden
         />
-        About
+        {studio.aboutTitle}
       </h2>
 
-      <div className="mt-7 flex max-w-2xl flex-col gap-4 sm:mt-8 sm:gap-5">
+      <p className="mt-5 max-w-2xl font-[family-name:var(--font-display)] text-base font-bold tracking-wide text-[var(--cyan)] sm:mt-6 sm:text-xl">
+        {studio.aboutTagline}
+      </p>
+
+      <div className="mt-6 flex max-w-2xl flex-col gap-4 sm:mt-7 sm:gap-5">
         {studio.about.map((paragraph, index) => (
           <p
             key={index}
@@ -28,10 +32,6 @@ export function About() {
           </p>
         ))}
       </div>
-
-      <p className="mt-7 font-[family-name:var(--font-display)] text-lg font-bold tracking-wide text-[var(--chrome)] sm:mt-8 sm:text-2xl">
-        {studio.tagline}
-      </p>
 
       <p className="mt-6 break-words text-base text-[var(--text-muted)]">
         Business inquiries:{" "}
