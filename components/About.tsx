@@ -14,7 +14,11 @@ export function About() {
         {studio.aboutTitle}
       </h2>
 
-      <div className="mt-7 flex max-w-2xl flex-col gap-4 sm:mt-8 sm:gap-5">
+      <p className="mt-5 max-w-2xl font-[family-name:var(--font-display)] text-base font-bold tracking-wide text-[var(--cyan)] sm:mt-6 sm:text-xl">
+        {studio.aboutTagline}
+      </p>
+
+      <div className="mt-6 flex max-w-2xl flex-col gap-4 sm:mt-7 sm:gap-5">
         {studio.about.map((paragraph, index) => (
           <p
             key={index}
@@ -29,19 +33,73 @@ export function About() {
         ))}
       </div>
 
-      <p className="mt-7 font-[family-name:var(--font-display)] text-base font-bold tracking-wide text-[var(--cyan)] sm:mt-8 sm:text-xl">
-        {studio.aboutTagline}
-      </p>
+      <h3 className="mt-10 font-[family-name:var(--font-display)] text-lg font-bold uppercase tracking-[0.1em] text-[var(--chrome)] sm:mt-12 sm:text-xl">
+        {studio.lexiconTitle}
+      </h3>
+      <div className="mt-4 flex max-w-2xl flex-col gap-4 sm:mt-5 sm:gap-5">
+        {studio.lexicon.map((paragraph, index) => (
+          <p
+            key={index}
+            className="text-base leading-relaxed text-[var(--text-muted)] sm:text-lg"
+          >
+            {paragraph}
+          </p>
+        ))}
+      </div>
 
-      <p className="mt-6 break-words text-base text-[var(--text-muted)]">
-        Business inquiries:{" "}
-        <a
-          href={`mailto:${studio.email}`}
-          className="text-[var(--cyan)] no-underline hover:underline"
-        >
-          {studio.email}
-        </a>
-      </p>
+      <div className="mt-8 max-w-2xl sm:mt-10">
+        <p className="font-[family-name:var(--font-display)] text-xs font-semibold uppercase tracking-[0.16em] text-[var(--chrome-mid)]">
+          Explore Our Universe
+        </p>
+        <ul className="mt-3 flex flex-col gap-2 text-base text-[var(--text-muted)] sm:text-lg">
+          <li>
+            Website:{" "}
+            <a
+              href={studio.siteUrl}
+              className="text-[var(--cyan)] no-underline hover:underline"
+            >
+              {studio.siteUrl.replace(/^https:\/\//, "")}
+            </a>
+          </li>
+          <li>
+            YouTube:{" "}
+            <a
+              href={studio.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--cyan)] no-underline hover:underline"
+            >
+              {studio.handle}
+            </a>
+          </li>
+          <li className="break-words">
+            Business &amp; Creative Inquiries:{" "}
+            <a
+              href={`mailto:${studio.email}`}
+              className="text-[var(--cyan)] no-underline hover:underline"
+            >
+              {studio.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div className="mt-10 max-w-2xl space-y-1 sm:mt-12">
+        {studio.aboutClosing.map((line, index) => (
+          <p
+            key={index}
+            className={
+              index === 0
+                ? "font-[family-name:var(--font-display)] text-base font-bold tracking-wide text-[var(--chrome)] sm:text-lg"
+                : index === studio.aboutClosing.length - 1
+                  ? "font-[family-name:var(--font-display)] text-sm font-semibold tracking-wide text-[var(--cyan)] sm:text-base"
+                  : "text-base italic text-[var(--text-muted)] sm:text-lg"
+            }
+          >
+            {line}
+          </p>
+        ))}
+      </div>
     </section>
   );
 }
