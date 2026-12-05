@@ -17,7 +17,7 @@ const rajdhani = Rajdhani({
 const siteUrl = "https://www.mythicmixtapestudios.com";
 const siteTitle = "Mythic Mixtape Studios™ — Creative Media & Entertainment";
 const siteDescription =
-  "Mythic Mixtape Studios™ is an independent, multigenre creative entertainment studio exploring music, cinematic storytelling, animation, puppetry, science fiction, fantasy, and surreal comedy. Same Planet. Different Frequency.";
+  "Mythic Mixtape Studios™ is an independent, multigenre creative entertainment studio exploring music, cinematic storytelling, animation, puppetry, science fiction, fantasy, surreal comedy, and speculative philosophy. 11.44 MHz — Same Planet. Different Frequency.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
