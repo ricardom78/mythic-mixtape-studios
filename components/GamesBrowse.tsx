@@ -19,12 +19,10 @@ const statusColor: Record<GameStatus, string> = {
   "coming-soon": "var(--chrome-mid)",
 };
 
-/** Uniform portrait frame for every game card (4:5). */
+/** Uniform portrait frame for every game card (4:5). Art is contained so posters stay whole. */
 const THUMB_FRAME = "aspect-[4/5]";
 
 function GameCard({ item }: { item: GameItem }) {
-  const position =
-    item.thumbPosition === "top" ? "object-top" : "object-center";
   const status = item.status;
   const isPlayable = status === "playable" && Boolean(item.href);
   const badge = gameStatusLabel[status];
@@ -42,7 +40,7 @@ function GameCard({ item }: { item: GameItem }) {
             alt=""
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className={`object-cover ${position} transition duration-500 group-hover:scale-[1.03]`}
+            className="object-contain object-center"
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
@@ -51,7 +49,6 @@ function GameCard({ item }: { item: GameItem }) {
             </span>
           </div>
         )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
         <span
           className="absolute bottom-2 left-2 rounded bg-black/75 px-2 py-1 font-[family-name:var(--font-display)] text-[0.6rem] font-semibold uppercase tracking-[0.16em]"
           style={{ color: statusColor[status] }}
