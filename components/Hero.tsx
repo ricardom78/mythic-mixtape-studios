@@ -34,6 +34,7 @@ export function Hero() {
                 src={studio.logoSrc}
                 alt=""
                 fill
+                unoptimized
                 sizes="64px"
                 className="object-contain p-[6%]"
                 priority
