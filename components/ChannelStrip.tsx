@@ -13,6 +13,7 @@ export function ChannelStrip() {
             src={studio.logoSrc}
             alt={`${studio.displayName} logo`}
             fill
+            unoptimized
             sizes="112px"
             className="object-contain p-[4%]"
             priority

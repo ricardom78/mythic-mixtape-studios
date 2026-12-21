@@ -37,6 +37,7 @@ export function SiteNav() {
               src={studio.logoSrc}
               alt=""
               fill
+              unoptimized
               sizes="40px"
               className="object-contain p-[4%]"
               priority

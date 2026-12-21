@@ -39,6 +39,7 @@ function GameCard({ item }: { item: GameItem }) {
             src={item.thumb}
             alt=""
             fill
+            unoptimized
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-contain object-center"
           />
