@@ -70,9 +70,6 @@ export function VideosBrowse() {
               Videos
             </h2>
           </div>
-          <p className="hidden pb-3 text-sm text-[var(--text-muted)] sm:block">
-            Primary browse — channel-inspired grid (not a YouTube clone)
-          </p>
         </div>
       </div>
 

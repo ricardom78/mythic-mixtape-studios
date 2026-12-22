@@ -143,9 +143,11 @@ export function LibraryBrowse() {
         ))}
       </div>
 
-      <p className="mt-7 max-w-2xl text-sm text-[var(--text-muted)]">
-        {library.featuresNote}
-      </p>
+      {library.featuresNote ? (
+        <p className="mt-7 max-w-2xl text-sm text-[var(--text-muted)]">
+          {library.featuresNote}
+        </p>
+      ) : null}
     </section>
   );
 }

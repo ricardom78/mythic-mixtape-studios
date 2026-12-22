@@ -111,7 +111,7 @@ export function GamesBrowse() {
         </h2>
         <p className="mt-2 max-w-xl text-sm text-[var(--text-muted)] sm:text-base">
           Original games and interactive experiences from Mythic Mixtape
-          Studios™.
+          Studios.
         </p>
       </div>
 

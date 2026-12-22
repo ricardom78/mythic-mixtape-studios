@@ -47,43 +47,6 @@ export function About() {
         ))}
       </div>
 
-      <div className="mt-8 max-w-2xl sm:mt-10">
-        <p className="font-[family-name:var(--font-display)] text-xs font-semibold uppercase tracking-[0.16em] text-[var(--chrome-mid)]">
-          Explore Our Universe
-        </p>
-        <ul className="mt-3 flex flex-col gap-2 text-base text-[var(--text-muted)] sm:text-lg">
-          <li>
-            Website:{" "}
-            <a
-              href={studio.siteUrl}
-              className="text-[var(--cyan)] no-underline hover:underline"
-            >
-              {studio.siteUrl.replace(/^https:\/\//, "")}
-            </a>
-          </li>
-          <li>
-            YouTube:{" "}
-            <a
-              href={studio.youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--cyan)] no-underline hover:underline"
-            >
-              {studio.handle}
-            </a>
-          </li>
-          <li className="break-words">
-            Business &amp; Creative Inquiries:{" "}
-            <a
-              href={`mailto:${studio.email}`}
-              className="text-[var(--cyan)] no-underline hover:underline"
-            >
-              {studio.email}
-            </a>
-          </li>
-        </ul>
-      </div>
-
       <div className="mt-10 max-w-2xl space-y-1 sm:mt-12">
         {studio.aboutClosing.map((line, index) => (
           <p
@@ -99,6 +62,43 @@ export function About() {
             {line}
           </p>
         ))}
+      </div>
+
+      <div className="mt-10 max-w-2xl rounded-2xl border border-[rgba(0,240,255,0.18)] bg-[rgba(12,6,24,0.55)] px-5 py-6 sm:mt-12 sm:px-6 sm:py-7">
+        <h3 className="font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-[0.12em] text-[var(--chrome)] sm:text-base">
+          Business, Partnerships &amp; Creative Inquiries
+        </h3>
+        <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+          For collaborations, licensing, and studio conversations.
+        </p>
+        <ul className="mt-4 flex flex-col gap-2 text-base text-[var(--text-muted)] sm:text-lg">
+          <li className="break-words">
+            <a
+              href={`mailto:${studio.email}`}
+              className="text-[var(--cyan)] no-underline hover:underline"
+            >
+              {studio.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={studio.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--cyan)] no-underline hover:underline"
+            >
+              {studio.handle} on YouTube
+            </a>
+          </li>
+          <li>
+            <a
+              href={studio.siteUrl}
+              className="text-[var(--cyan)] no-underline hover:underline"
+            >
+              {studio.siteUrl.replace(/^https:\/\//, "")}
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   );

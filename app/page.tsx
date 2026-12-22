@@ -8,6 +8,7 @@ import { ShopBrowse } from "@/components/ShopBrowse";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { VideosBrowse } from "@/components/VideosBrowse";
+import { features } from "@/data/features";
 
 export default function Home() {
   return (
@@ -17,10 +18,10 @@ export default function Home() {
         <Hero />
         <ChannelStrip />
         <VideosBrowse />
-        <GamesBrowse />
+        {features.games ? <GamesBrowse /> : null}
         <PlaylistsBrowse />
-        <LibraryBrowse />
-        <ShopBrowse />
+        {features.library ? <LibraryBrowse /> : null}
+        {features.shop ? <ShopBrowse /> : null}
         <About />
       </main>
       <SiteFooter />
