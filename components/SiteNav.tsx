@@ -3,8 +3,17 @@
 import Image from "next/image";
 import { useEffect, useId, useState } from "react";
 import { navLinks, studio } from "@/data/content";
+import { features } from "@/data/features";
 
-const links = [...navLinks];
+const hiddenHrefs = new Set(
+  [
+    features.games ? null : "#games",
+    features.library ? null : "#library",
+    features.shop ? null : "#shop",
+  ].filter((href): href is string => Boolean(href)),
+);
+
+const links = navLinks.filter((link) => !hiddenHrefs.has(link.href));
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);

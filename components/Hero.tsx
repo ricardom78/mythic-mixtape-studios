@@ -7,7 +7,7 @@ export function Hero() {
     <section
       id="top"
       className="relative z-10 flex min-h-[70svh] flex-col sm:min-h-[82svh] lg:min-h-[88svh]"
-      aria-label="Mythic Mixtape Studios hero"
+      aria-labelledby="hero-title"
     >
       <div
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -41,18 +41,14 @@ export function Hero() {
               />
             </span>
             <p className="font-[family-name:var(--font-display)] text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[var(--cyan)] sm:tracking-[0.35em]">
-              Portfolio
+              Independent studio
             </p>
           </div>
 
-          <h1 className="reveal reveal-delay-1">
-            <span className="sr-only">{studio.displayName}</span>
-            <span
-              aria-hidden
-              className="chrome-text chrome-text-glow hero-title block"
-            >
+          <h1 id="hero-title" className="reveal reveal-delay-1">
+            <span className="chrome-text chrome-text-glow hero-title block">
               <span className="block">Mythic Mixtape</span>
-              <span className="block">Studios™</span>
+              <span className="block">Studios</span>
             </span>
           </h1>
 
@@ -63,11 +59,16 @@ export function Hero() {
           <p className="reveal reveal-delay-2 mt-5 max-w-md text-base leading-snug text-[var(--text)] sm:text-xl sm:text-[var(--text-muted)]">
             {studio.tagline}
           </p>
+          <p className="reveal reveal-delay-2 mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+            {studio.heroIntro}
+          </p>
         </div>
 
         <div className="reveal reveal-delay-3 mt-8 flex w-full max-w-md flex-col gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-4">
           <a
             href={studio.ctaPrimary.href}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-primary w-full text-center sm:w-auto"
           >
             {studio.ctaPrimary.label}

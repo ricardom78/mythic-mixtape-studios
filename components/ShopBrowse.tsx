@@ -27,7 +27,7 @@ export function ShopBrowse() {
         </p>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-[var(--text)] sm:text-lg">
           {live
-            ? "Browse merch and digital products in the Mythic Mixtape Studios™ shop."
+            ? "Browse merch and digital products in the Mythic Mixtape Studios shop."
             : shop.comingSoon}
         </p>
 
@@ -55,7 +55,7 @@ export function ShopBrowse() {
             </a>
           ) : (
             <span className="btn-ghost inline-flex cursor-default opacity-80">
-              Shop opens after Shopify publish
+              Shop
             </span>
           )}
         </div>

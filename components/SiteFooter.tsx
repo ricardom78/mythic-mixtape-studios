@@ -1,4 +1,5 @@
 import { studio } from "@/data/content";
+import { features } from "@/data/features";
 
 const year = new Date().getFullYear();
 
@@ -11,7 +12,7 @@ export function SiteFooter() {
             {studio.displayName}
           </p>
           <p className="text-xs text-[var(--text-muted)]">
-            © {year} {studio.displayName}. All rights reserved.
+            © {year} {studio.brandName}. All rights reserved.
           </p>
         </div>
         <p className="flex flex-col gap-1 text-sm text-[var(--text-muted)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
@@ -30,24 +31,29 @@ export function SiteFooter() {
           >
             {studio.email}
           </a>
-          <span className="hidden text-[var(--chrome-mid)] sm:inline">·</span>
-          {studio.shopUrl ? (
-            <a
-              href={studio.shopUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--magenta)] no-underline hover:underline"
-            >
-              Shop
-            </a>
-          ) : (
-            <a
-              href="#shop"
-              className="text-[var(--magenta)] no-underline hover:underline"
-            >
-              Shop — coming soon
-            </a>
-          )}
+          {features.shop && studio.shopUrl ? (
+            <>
+              <span className="hidden text-[var(--chrome-mid)] sm:inline">·</span>
+              <a
+                href={studio.shopUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--magenta)] no-underline hover:underline"
+              >
+                Shop
+              </a>
+            </>
+          ) : features.shop ? (
+            <>
+              <span className="hidden text-[var(--chrome-mid)] sm:inline">·</span>
+              <a
+                href="#shop"
+                className="text-[var(--magenta)] no-underline hover:underline"
+              >
+                Shop
+              </a>
+            </>
+          ) : null}
         </p>
       </div>
     </footer>

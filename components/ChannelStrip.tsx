@@ -20,10 +20,10 @@ export function ChannelStrip() {
           />
         </div>
         <div className="min-w-0">
-          <h2 className="font-[family-name:var(--font-display)] text-lg font-bold tracking-wide text-[var(--chrome)] sm:text-2xl">
-            {studio.displayName}
+          <h2 className="hidden font-[family-name:var(--font-display)] text-lg font-bold tracking-wide text-[var(--chrome)] sm:block sm:text-2xl">
+            {studio.brandName}
           </h2>
-          <p className="mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-[var(--text-muted)] sm:justify-start">
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-[var(--text-muted)] sm:mt-1 sm:justify-start">
             <a
               href={studio.youtubeUrl}
               target="_blank"
@@ -38,7 +38,7 @@ export function ChannelStrip() {
             <span>{studio.stats.note}</span>
           </p>
           <p className="mt-2 max-w-xl text-[0.95rem] leading-snug text-[var(--text-muted)]">
-            Welcome to the neon — tap a video or playlist to watch on YouTube.
+            Original series, music, and stories — watch on YouTube.
           </p>
         </div>
       </div>
