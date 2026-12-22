@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Orbitron, Rajdhani } from "next/font/google";
 import "./globals.css";
 
@@ -71,6 +72,7 @@ export default function RootLayout({
       <body className={`${orbitron.variable} ${rajdhani.variable} antialiased`}>
         <div className="site-atmosphere" aria-hidden="true" />
         {children}
+        <Analytics />
       </body>
     </html>
   );
