@@ -13,7 +13,12 @@ const accentWash: Record<PlaylistItem["accent"], string> = {
   amber: "from-[#2a1808] via-[#120c08] to-[#050308]",
 };
 
+function displayPlaylistTitle(title: string) {
+  return title.replace(/[.\s]+$/g, "").trim();
+}
+
 function PlaylistCard({ item }: { item: PlaylistItem }) {
+  const title = displayPlaylistTitle(item.title);
   return (
     <article className="group flex flex-col gap-3">
       <a
@@ -37,8 +42,8 @@ function PlaylistCard({ item }: { item: PlaylistItem }) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
       </a>
       <div className="px-0.5">
-        <h3 className="line-clamp-2 text-[0.95rem] font-semibold leading-snug text-[var(--text)] sm:text-base">
-          {item.title}
+        <h3 className="text-[0.95rem] font-semibold leading-snug text-[var(--text)] sm:text-base">
+          {title}
         </h3>
       </div>
     </article>

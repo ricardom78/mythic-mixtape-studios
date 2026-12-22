@@ -20,10 +20,10 @@ export function ChannelStrip() {
           />
         </div>
         <div className="min-w-0">
-          <h2 className="font-[family-name:var(--font-display)] text-lg font-bold tracking-wide text-[var(--chrome)] sm:text-2xl">
+          <h2 className="hidden font-[family-name:var(--font-display)] text-lg font-bold tracking-wide text-[var(--chrome)] sm:block sm:text-2xl">
             {studio.brandName}
           </h2>
-          <p className="mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-[var(--text-muted)] sm:justify-start">
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-[var(--text-muted)] sm:mt-1 sm:justify-start">
             <a
               href={studio.youtubeUrl}
               target="_blank"
