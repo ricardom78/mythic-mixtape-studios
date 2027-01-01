@@ -37,8 +37,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/channel-logo.png",
-        width: 512,
-        height: 512,
+        width: 330,
+        height: 350,
         alt: "Mythic Mixtape Studios™ logo",
       },
     ],
